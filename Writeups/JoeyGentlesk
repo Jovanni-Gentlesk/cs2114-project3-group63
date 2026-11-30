@@ -1,0 +1,12 @@
+Joey Gentlesk
+1.	The main changes from the spec were that saving and loading became background processes that constantly update based on input, instead of relying on the user to press load or save. Additionally, we added a GUI and partial paying options for the user
+
+2.	Separation of concerns means that each person handles different parts of the code, but they stay in communication, so the pieces connect as intended.
+
+3.	When implementing methods like saving and loading, separating the model and view let the view reference the methods instead of integrating their logic into its code, which would have forced two people to build parts of the same method at the same time.
+
+4.	Autosave worked, but implementing it exposed two different reasons to change ServiceManager. I would change how a session is stored by extracting the file reading and writing into a SessionStore. Additionally, I would test a failed save by supplying a test store that deliberately fails, then check the warning and in-memory state.
+
+5.	MVC never felt like too much or overly complicated because it let me outline methods in their respective classes, and most interaction was either a reference or a method call. This let the view be a simple display until the GUI was built, and when it was, it integrated easily because the view held none of the important code that could cause issues when it disappeared.
+
+6.	Throughout all the projects, my use of GenAI stayed about the same: I tried to use as little of it as possible. This helped me better understand the code I was writing, learn the material as I went, and know what went wrong if any test failed.
